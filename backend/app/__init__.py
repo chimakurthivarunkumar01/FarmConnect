@@ -1,0 +1,3 @@
+"""
+FarmConnect Backend Application.
+"""
