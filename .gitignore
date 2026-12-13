@@ -15,6 +15,12 @@ backend/.env.local
 backend/*.log
 backend/instance/
 backend/ml_models/
+backend/htmlcov/
+backend/.coverage
+backend/.coverage.*
+backend/test-results/
+backend/**/__pycache__/
+backend/**/*.py[cod]
 
 # IDE
 .vscode/

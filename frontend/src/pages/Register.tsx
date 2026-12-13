@@ -1,4 +1,4 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import { User, Mail, Phone, Lock } from 'lucide-react'
 import Navbar from '../components/Navbar'
@@ -28,7 +28,7 @@ export default function Register() {
     setLoading(true)
 
     try {
-      const response = await fetch('/api/auth/register', {
+      const response = await fetch('http://localhost:8000/api/auth/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData)
@@ -40,9 +40,11 @@ export default function Register() {
         return
       }
 
+      alert('Registration successful! Please login.')
       navigate('/login')
     } catch (err) {
-      setError('An error occurred. Please try again.')
+      setError('Cannot connect to backend. Make sure backend is running on http://localhost:8000')
+      console.error(err)
     } finally {
       setLoading(false)
     }
@@ -115,7 +117,7 @@ export default function Register() {
               name="role"
               value={formData.role}
               onChange={handleChange}
-              className="input-field"
+              className="w-full border border-gray-300 rounded-lg px-3 py-2"
             >
               <option value="retailer">Grocery Retailer</option>
               <option value="farmer">Farmer</option>
@@ -144,7 +146,7 @@ export default function Register() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full btn-primary disabled:opacity-50"
+            className="w-full bg-farm-green text-white font-bold py-2 px-4 rounded-lg hover:bg-green-700 disabled:opacity-50"
           >
             {loading ? 'Creating account...' : 'Register'}
           </button>

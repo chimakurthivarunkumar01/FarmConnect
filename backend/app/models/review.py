@@ -1,4 +1,4 @@
-"""
+﻿"""
 Review and rating models.
 """
 from datetime import datetime
@@ -27,4 +27,4 @@ class Review(Base):
     
     # Relationships
     product = relationship("Product", back_populates="reviews")
-    reviewer = relationship("User", back_populates="reviews")
+    reviewer = relationship("User", foreign_keys=[reviewer_id], back_populates="reviews")

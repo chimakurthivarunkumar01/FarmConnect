@@ -6,7 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.trustedhost import TrustedHostMiddleware
 from app.core.config import get_settings
 from app.core.database import engine, Base
-from app.api import auth, users, products, orders, payments, admin, delivery, ai_features
+from app.api import auth, images, farmers
 from app.models import *
 
 # Create database tables
@@ -35,18 +35,17 @@ app.add_middleware(
 # Configure trusted hosts
 app.add_middleware(
     TrustedHostMiddleware,
-    allowed_hosts=["localhost", "127.0.0.1", "*.farmconnect.local"]
+    allowed_hosts=["localhost", "127.0.0.1", "testserver", "*.farmconnect.local"]
 )
 
-# Include all routers
+# Include routers
+from app.api import products, orders, dashboard
 app.include_router(auth.router)
-app.include_router(users.router)
+app.include_router(images.router)
+app.include_router(farmers.router)
 app.include_router(products.router)
 app.include_router(orders.router)
-app.include_router(payments.router)
-app.include_router(admin.router)
-app.include_router(delivery.router)
-app.include_router(ai_features.router)
+app.include_router(dashboard.router)
 
 @app.get("/")
 def read_root():

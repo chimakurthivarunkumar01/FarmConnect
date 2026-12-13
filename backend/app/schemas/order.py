@@ -25,6 +25,17 @@ class OrderItemResponse(OrderItemCreate):
         from_attributes = True
 
 
+class FarmerBuyerInfo(BaseModel):
+    """Farmer/Buyer info for order response."""
+    id: int
+    full_name: str
+    email: str
+    phone_number: Optional[str] = None
+    
+    class Config:
+        from_attributes = True
+
+
 class OrderCreate(BaseModel):
     """Create order schema."""
     seller_id: int
@@ -53,9 +64,12 @@ class OrderResponse(BaseModel):
     landed_cost: Optional[float] = None
     payment_status: str
     delivery_date: Optional[datetime] = None
+    notes: Optional[str] = None
     created_at: datetime
     updated_at: datetime
     items: List[OrderItemResponse] = []
+    seller: Optional[FarmerBuyerInfo] = None
+    buyer: Optional[FarmerBuyerInfo] = None
     
     class Config:
         from_attributes = True

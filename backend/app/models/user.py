@@ -1,8 +1,8 @@
-"""
+﻿"""
 User models.
 """
 from datetime import datetime
-from sqlalchemy import Column, Integer, String, Boolean, DateTime, Enum
+from sqlalchemy import Column, Integer, String, Boolean, DateTime, Enum, ForeignKey
 from sqlalchemy.orm import relationship
 import enum
 from app.core.database import Base
@@ -33,15 +33,15 @@ class User(Base):
     updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
     
     # Relationships
-    farmer_profile = relationship("FarmerProfile", uselist=False, back_populates="user")
-    manufacturer_profile = relationship("ManufacturerProfile", uselist=False, back_populates="user")
-    retailer_profile = relationship("RetailerProfile", uselist=False, back_populates="user")
-    delivery_partner = relationship("DeliveryPartner", uselist=False, back_populates="user")
-    addresses = relationship("Address", back_populates="user", cascade="all, delete-orphan")
+    farmer_profile = relationship("FarmerProfile", uselist=False, back_populates="user", foreign_keys="FarmerProfile.user_id")
+    manufacturer_profile = relationship("ManufacturerProfile", uselist=False, back_populates="user", foreign_keys="ManufacturerProfile.user_id")
+    retailer_profile = relationship("RetailerProfile", uselist=False, back_populates="user", foreign_keys="RetailerProfile.user_id")
+    delivery_partner = relationship("DeliveryPartner", uselist=False, back_populates="user", foreign_keys="DeliveryPartner.user_id")
+    addresses = relationship("Address", back_populates="user", cascade="all, delete-orphan", foreign_keys="Address.user_id")
     orders_as_seller = relationship("Order", foreign_keys="Order.seller_id", back_populates="seller")
     orders_as_buyer = relationship("Order", foreign_keys="Order.buyer_id", back_populates="buyer")
-    reviews = relationship("Review", back_populates="reviewer")
-    notifications = relationship("Notification", back_populates="user")
+    reviews = relationship("Review", foreign_keys="Review.reviewer_id", back_populates="reviewer")
+    notifications = relationship("Notification", foreign_keys="Notification.user_id", back_populates="user")
 
 
 class Address(Base):
@@ -49,7 +49,7 @@ class Address(Base):
     __tablename__ = "addresses"
     
     id = Column(Integer, primary_key=True, index=True)
-    user_id = Column(Integer, nullable=False)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
     address_line_1 = Column(String(255), nullable=False)
     address_line_2 = Column(String(255))
     city = Column(String(100), nullable=False)

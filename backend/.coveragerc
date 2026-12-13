@@ -1,0 +1,46 @@
+[run]
+# Source and omit configuration
+source = app
+omit =
+    */tests/*
+    */migrations/*
+    */__pycache__/*
+    */venv/*
+    */.venv/*
+
+[report]
+# Coverage report formatting
+precision = 2
+show_missing = True
+skip_covered = False
+
+# Exclude patterns from coverage
+exclude_lines =
+    pragma: no cover
+    def __repr__
+    raise AssertionError
+    raise NotImplementedError
+    if __name__ == .__main__.:
+    if TYPE_CHECKING:
+    @abstractmethod
+    @abstractproperty
+    if 0:
+    if False:
+    @pytest.fixture
+    class .*\(Protocol\):
+    except (ImportError|ModuleNotFoundError):
+
+[html]
+directory = htmlcov
+
+[xml]
+output = coverage.xml
+
+# Paths to include
+paths =
+    app
+
+[paths]
+source =
+    app
+    */app

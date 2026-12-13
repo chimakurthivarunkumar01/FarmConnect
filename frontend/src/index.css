@@ -1,6 +1,8 @@
-@tailwind base;
+﻿@tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap');
 
 @layer base {
   html {
@@ -8,24 +10,86 @@
   }
   
   body {
-    @apply bg-farm-light text-gray-900 font-sans;
+    @apply bg-mercury-dark text-mercury-text font-mercury;
+    background: linear-gradient(135deg, #171721 0%, #1a1a2e 100%);
   }
 }
 
 @layer components {
-  .btn-primary {
-    @apply px-6 py-3 bg-farm-green text-white rounded-lg font-semibold hover:bg-farm-dark transition-colors;
+  /* Mercury Buttons */
+  .btn-mercury-primary {
+    @apply h-10 px-6 rounded-mercury-button bg-mercury-accent text-white font-semibold text-mercury-nav hover:bg-blue-600 transition-all duration-300 cursor-pointer;
   }
   
-  .btn-secondary {
-    @apply px-6 py-3 bg-white text-farm-green border-2 border-farm-green rounded-lg font-semibold hover:bg-farm-light transition-colors;
+  .btn-mercury-secondary {
+    @apply h-10 px-6 rounded-mercury-button bg-white bg-opacity-10 text-mercury-text font-semibold text-mercury-nav hover:bg-opacity-20 transition-all duration-300 cursor-pointer;
   }
   
-  .card {
-    @apply bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow;
+  /* Mercury Cards */
+  .card-mercury {
+    @apply bg-mercury-panel-1 rounded-mercury-card border border-white border-opacity-6 p-6 hover:border-opacity-12 transition-all duration-300;
   }
   
-  .input-field {
-    @apply w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-farm-green;
+  /* Mercury Input */
+  .input-mercury {
+    @apply bg-white bg-opacity-10 backdrop-blur-mercury text-mercury-text placeholder-white placeholder-opacity-30 rounded-lg px-4 py-2 border border-white border-opacity-10 focus:outline-none focus:ring-2 focus:ring-mercury-accent focus:border-opacity-30;
   }
+  
+  /* Mercury Sign-up Control */
+  .signup-control {
+    @apply flex items-center gap-3 backdrop-blur-mercury bg-white bg-opacity-10 rounded-full px-4 py-2 border border-white border-opacity-10;
+  }
+  
+  /* Hero text */
+  .hero-headline {
+    @apply text-mercury-hero leading-mercury-hero font-medium text-mercury-text text-center mx-auto;
+    max-width: 900px;
+  }
+  
+  .hero-subtext {
+    @apply text-mercury-subheading text-mercury-text text-center opacity-90 mt-4;
+  }
+  
+  /* Navigation */
+  .nav-mercury {
+    @apply text-mercury-nav text-mercury-text hover:text-mercury-accent transition-colors;
+  }
+  
+  /* Announcement Strip */
+  .announcement-strip {
+    @apply bg-mercury-paper text-mercury-dark text-sm text-center py-2 px-4 font-medium;
+  }
+}
+
+/* Smooth fade-in animation for hero */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 1s ease-in-out forwards;
+}
+
+/* Subtle parallax movement */
+@keyframes drift {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+.animate-drift {
+  animation: drift 20s ease-in-out infinite;
+}
+
+/* Smooth scroll behavior */
+html {
+  scroll-behavior: smooth;
 }

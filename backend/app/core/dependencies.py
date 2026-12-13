@@ -3,7 +3,8 @@ Dependency injection for FastAPI routes.
 """
 from typing import Optional
 from fastapi import Depends, HTTPException, status
-from fastapi.security import HTTPBearer, HTTPAuthenticationCredentials
+from fastapi.security import HTTPBearer
+from starlette.authentication import SimpleUser
 from sqlalchemy.orm import Session
 from app.core.database import get_db
 from app.core.security import decode_token
@@ -12,10 +13,17 @@ from app.models.user import User, UserRole
 security = HTTPBearer()
 
 async def get_current_user(
-    credentials: HTTPAuthenticationCredentials = Depends(security),
+    credentials = Depends(security),
     db: Session = Depends(get_db)
 ) -> User:
     """Get current authenticated user from JWT token."""
+    if not credentials:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid or expired token",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+    
     token = credentials.credentials
     payload = decode_token(token)
     
@@ -60,7 +68,7 @@ def require_role(*roles: UserRole):
         if current_user.role not in roles:
             raise HTTPException(
                 status_code=status.HTTP_403_FORBIDDEN,
-                detail=f"This operation requires one of these roles: {chr(39)}{chr(39), chr(39)}{chr(39).join([r.value for r in roles])}"
+                detail=f"This operation requires one of these roles: {', '.join([r.value for r in roles])}"
             )
         return current_user
     return check_role

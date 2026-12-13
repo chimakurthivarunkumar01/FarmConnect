@@ -1,4 +1,4 @@
-import { useState } from 'react'
+﻿import { useState, useEffect } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import { Mail, Lock } from 'lucide-react'
 import Navbar from '../components/Navbar'
@@ -6,9 +6,24 @@ import Navbar from '../components/Navbar'
 export default function Login() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [rememberMe, setRememberMe] = useState(false)
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
   const navigate = useNavigate()
+
+  // Load saved credentials on component mount
+  useEffect(() => {
+    const savedEmail = localStorage.getItem('rememberedEmail')
+    const savedPassword = localStorage.getItem('rememberedPassword')
+    
+    if (savedEmail) {
+      setEmail(savedEmail)
+      setRememberMe(true)
+    }
+    if (savedPassword) {
+      setPassword(savedPassword)
+    }
+  }, [])
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -16,7 +31,7 @@ export default function Login() {
     setLoading(true)
 
     try {
-      const response = await fetch('/api/auth/login', {
+      const response = await fetch('http://localhost:8000/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password })
@@ -31,9 +46,22 @@ export default function Login() {
       const data = await response.json()
       localStorage.setItem('token', data.access_token)
       localStorage.setItem('user', JSON.stringify(data.user))
-      navigate('/dashboard')
+
+      // Save credentials if "Remember Me" is checked
+      if (rememberMe) {
+        localStorage.setItem('rememberedEmail', email)
+        localStorage.setItem('rememberedPassword', password)
+      } else {
+        // Clear saved credentials if unchecked
+        localStorage.removeItem('rememberedEmail')
+        localStorage.removeItem('rememberedPassword')
+      }
+
+      alert('Login successful!')
+      window.location.href = '/'
     } catch (err) {
-      setError('An error occurred. Please try again.')
+      setError('Cannot connect to backend. Make sure backend is running on http://localhost:8000')
+      console.error(err)
     } finally {
       setLoading(false)
     }
@@ -82,10 +110,23 @@ export default function Login() {
             </div>
           </div>
 
+          <div className="flex items-center">
+            <input
+              type="checkbox"
+              id="rememberMe"
+              checked={rememberMe}
+              onChange={(e) => setRememberMe(e.target.checked)}
+              className="w-4 h-4 text-farm-green rounded"
+            />
+            <label htmlFor="rememberMe" className="ml-2 text-sm text-gray-600">
+              Remember me
+            </label>
+          </div>
+
           <button
             type="submit"
             disabled={loading}
-            className="w-full btn-primary disabled:opacity-50"
+            className="w-full bg-farm-green text-white font-bold py-2 px-4 rounded-lg hover:bg-green-700 disabled:opacity-50"
           >
             {loading ? 'Logging in...' : 'Login'}
           </button>
@@ -94,6 +135,14 @@ export default function Login() {
         <p className="text-center mt-4 text-gray-600">
           Don't have an account? <Link to="/register" className="text-farm-green font-semibold">Register here</Link>
         </p>
+
+        <div className="mt-6 p-4 bg-blue-50 rounded-lg">
+          <p className="text-sm text-blue-800">
+            <strong>Demo Account:</strong><br/>
+            Email: admin@farmconnect.in<br/>
+            Password: admin123456
+          </p>
+        </div>
       </div>
     </div>
   )

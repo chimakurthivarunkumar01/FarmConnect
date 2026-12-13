@@ -2,8 +2,10 @@
 Database models for FarmConnect.
 """
 from app.models.user import User, Address, UserRole
-from app.models.profile import FarmerProfile, ManufacturerProfile, RetailerProfile, DeliveryPartner
-from app.models.product import Product, ProductCategory, ProductImage, ProductBatch, PriceHistory
+from app.models.profile import FarmerProfile, FarmerProfilePhoto, VerificationStatus, ManufacturerProfile, RetailerProfile, DeliveryPartner
+from app.models.product import Product, ProductCategory, ProductBatch, PriceHistory
+from app.models.product_image import ProductImage
+from app.models.inventory_history import InventoryHistory, InventoryAction
 from app.models.order import Order, OrderItem, Quotation, QuotationItem, OrderStatus
 from app.models.payment import Payment, Invoice, Refund
 from app.models.delivery import Delivery, DeliveryTracking
@@ -18,6 +20,8 @@ __all__ = [
     "Address",
     "UserRole",
     "FarmerProfile",
+    "FarmerProfilePhoto",
+    "VerificationStatus",
     "ManufacturerProfile",
     "RetailerProfile",
     "DeliveryPartner",
@@ -26,6 +30,8 @@ __all__ = [
     "ProductImage",
     "ProductBatch",
     "PriceHistory",
+    "InventoryHistory",
+    "InventoryAction",
     "Order",
     "OrderItem",
     "Quotation",
